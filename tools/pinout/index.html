@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1b16">
+  <meta name="description" content="搜索芯片引脚定义资料：芯片名、类型、基本信息和图片，数据来自仓库内的 CSV 表格。">
+  <title>芯片引脚定义速查 · POKI88521个人站</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/subpage.css">
+  <link rel="stylesheet" href="../../assets/css/tool.css">
+</head>
+<body class="page-tool">
+  <div class="backdrop" aria-hidden="true">
+    <div class="board"></div>
+  </div>
+
+  <span class="registration registration--tl" aria-hidden="true"></span>
+  <span class="registration registration--tr" aria-hidden="true"></span>
+  <span class="registration registration--bl" aria-hidden="true"></span>
+  <span class="registration registration--br" aria-hidden="true"></span>
+
+  <main class="subpage">
+    <header class="topbar">
+      <a class="brand" href="../../index.html" aria-label="返回 POKI88521个人站入口">
+        <span class="eyebrow__led" aria-hidden="true"></span>
+        <span class="brand__name">POKI88521</span>
+      </a>
+      <a class="back-link" href="../../hub/index.html">← 返回目录</a>
+    </header>
+
+    <header class="subpage__head">
+      <p class="kicker">03 / TOOL</p>
+      <h1 class="subpage__title text-gradient">芯片引脚定义速查</h1>
+      <p class="subpage__lead">搜索芯片引脚资料：芯片名、类型、基本信息和图片。</p>
+    </header>
+
+    <div class="subpage__content">
+      <section class="panel pinout-search" aria-label="搜索芯片资料">
+        <div class="panel__body">
+          <div class="field">
+            <label class="field__label" for="pinout-search">搜索芯片引脚</label>
+            <div class="field__controls">
+              <input class="input" id="pinout-search" type="search" placeholder="输入芯片名、类型或关键词" autocomplete="off">
+            </div>
+          </div>
+          <p class="pinout-count" id="pinout-count" role="status" aria-live="polite">正在读取芯片表…</p>
+        </div>
+      </section>
+
+      <div class="pinout-list" id="pinout-list"></div>
+      <p class="pinout-empty" id="pinout-empty" hidden>没有找到相关芯片资料。</p>
+
+      <noscript>
+        <p class="tool-note">需要启用 JavaScript 才能读取和搜索芯片资料。</p>
+      </noscript>
+    </div>
+  </main>
+
+  <script src="../../assets/js/csv-table.js" defer></script>
+  <script src="../../assets/js/pinout.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1b16">
+  <meta name="description" content="4 环、5 环插件电阻的色环与阻值互查工具。">
+  <title>电阻色环对照 · POKI88521个人站</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/subpage.css">
+  <link rel="stylesheet" href="../../assets/css/tool.css">
+</head>
+<body class="page-tool">
+  <div class="backdrop" aria-hidden="true">
+    <div class="board"></div>
+  </div>
+
+  <span class="registration registration--tl" aria-hidden="true"></span>
+  <span class="registration registration--tr" aria-hidden="true"></span>
+  <span class="registration registration--bl" aria-hidden="true"></span>
+  <span class="registration registration--br" aria-hidden="true"></span>
+
+  <main class="subpage">
+    <header class="topbar">
+      <a class="brand" href="../../index.html" aria-label="返回 POKI88521个人站入口">
+        <span class="eyebrow__led" aria-hidden="true"></span>
+        <span class="brand__name">POKI88521</span>
+      </a>
+      <a class="back-link" href="../../hub/index.html">← 返回目录</a>
+    </header>
+
+    <header class="subpage__head">
+      <p class="kicker">03 / TOOL</p>
+      <h1 class="subpage__title text-gradient">电阻色环对照</h1>
+      <p class="subpage__lead">4 环 / 5 环插件电阻的色环与阻值互查。</p>
+    </header>
+
+    <div class="subpage__content">
+      <div class="tool-grid">
+        <section class="panel" aria-labelledby="resistor-panel-title">
+          <div class="panel__head">
+            <div>
+              <p class="panel__eyebrow">RESISTOR</p>
+              <h2 class="panel__title" id="resistor-panel-title">色环 → 阻值</h2>
+            </div>
+            <div class="segmented" role="group" aria-label="色环数量">
+              <button class="segmented__btn" type="button" data-mode="4" aria-pressed="true">4 环</button>
+              <button class="segmented__btn" type="button" data-mode="5" aria-pressed="false">5 环</button>
+            </div>
+          </div>
+
+          <div class="panel__body">
+            <div class="band-list" id="band-list"></div>
+            <p class="formula formula--plain resistor-formula" id="resistor-formula-line"></p>
+            <p class="tool-note">点击每一环的颜色，选好后按“确定”。</p>
+            <noscript>
+              <p class="tool-note">需要启用 JavaScript 才能使用色环工具。</p>
+            </noscript>
+            <div class="tool-actions">
+              <button class="btn btn--gold" id="resistor-confirm" type="button">确定</button>
+            </div>
+            <p class="tool-error" id="resistor-error" role="alert" hidden></p>
+            <div class="tool-result" id="resistor-result" aria-live="polite" hidden>
+              <p class="tool-result__label" id="resistor-result-label">4 环电阻</p>
+              <p class="tool-result__value">
+                <span id="resistor-value"></span>
+                <span class="tool-result__tolerance" id="resistor-tolerance"></span>
+              </p>
+              <p class="tool-result__formula" id="resistor-formula"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="color-table-title">
+          <div class="panel__head">
+            <div>
+              <p class="panel__eyebrow">COLOR TABLE</p>
+              <h2 class="panel__title" id="color-table-title">颜色表</h2>
+            </div>
+          </div>
+          <div class="panel__body">
+            <div class="color-table-wrap">
+              <table class="color-table" aria-label="色环颜色对照表">
+                <thead>
+                  <tr>
+                    <th scope="col">颜色</th>
+                    <th scope="col">数字</th>
+                    <th scope="col">倍率</th>
+                    <th scope="col">误差</th>
+                  </tr>
+                </thead>
+                <tbody id="color-table-body"></tbody>
+              </table>
+            </div>
+            <p class="tool-note">4 环误差环仅金 / 银；5 环可使用表中全部误差色。</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel resistor-reverse" aria-labelledby="reverse-title">
+        <div class="panel__head">
+          <div>
+            <p class="panel__eyebrow">REVERSE</p>
+            <h2 class="panel__title" id="reverse-title">阻值 → 色环</h2>
+          </div>
+        </div>
+        <div class="panel__body">
+          <form class="tool-form" id="resistor-reverse-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label class="field__label" for="reverse-value">阻值</label>
+                <div class="field__controls">
+                  <input class="input" id="reverse-value" name="value" type="number" min="0" step="any" value="4.7" inputmode="decimal">
+                  <select class="select" id="reverse-unit" aria-label="阻值单位">
+                    <option value="1">Ω</option>
+                    <option value="1000" selected>kΩ</option>
+                    <option value="1000000">MΩ</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="reverse-rings">环数</label>
+                <div class="field__controls">
+                  <select class="select" id="reverse-rings">
+                    <option value="4">4 环</option>
+                    <option value="5">5 环</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <p class="tool-note">只接受标称值：4 环按 E24，5 环按 E24 / E48 / E96 / E192。4 环默认误差金（±5%），5 环默认误差棕（±1%）。</p>
+            <div class="tool-actions">
+              <button class="btn btn--gold" type="submit">转换</button>
+            </div>
+          </form>
+
+          <noscript>
+            <p class="tool-note">需要启用 JavaScript 才能使用阻值转色环。</p>
+          </noscript>
+          <p class="tool-error" id="reverse-error" role="alert" hidden></p>
+          <div class="tool-result" id="reverse-result" aria-live="polite" hidden>
+            <p class="tool-result__label" id="reverse-result-label"></p>
+            <p class="result-bands" id="reverse-result-bands"></p>
+            <p class="tool-result__secondary" id="reverse-result-note"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../../assets/js/resistor.js" defer></script>
+</body>
+</html>

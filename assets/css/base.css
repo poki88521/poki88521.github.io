@@ -1,0 +1,324 @@
+/* ============================================================
+   POKI88521个人站 · 基础样式
+   主题：Solder Mask / 暗色阻焊
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0b1b16;
+  --bg-deep: #08130f;
+  --ink: #f2f7f2;
+  --ink-soft: #d4e6de;
+  --muted: #a3b8af;
+
+  --copper: #dca968;
+  --copper-strong: #f4cc94;
+  --signal: #8edbc6;
+
+  --silver: #d6e0dc;
+  --silver-strong: #f0f5f2;
+  --silver-muted: #b4c4bd;
+  --metal-line: rgba(210, 226, 219, 0.32);
+
+  --title-fallback: #b6eadb;
+  --title-gradient: linear-gradient(108deg, #c4f1e3 0%, #93ddc9 42%, #61baa6 100%);
+
+  --grid-minor: rgba(142, 204, 183, 0.055);
+  --grid-major: rgba(142, 204, 183, 0.115);
+
+  --border: rgba(180, 224, 210, 0.12);
+  --surface: rgba(11, 33, 27, 0.7);
+
+  --sans: "Bahnschrift", "DIN Alternate", "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --cn: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+  --mono: Consolas, "Cascadia Mono", "Lucida Console", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--copper);
+  color: #140f08;
+}
+
+:where(a, button, summary):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+/* ---------- 背景：暗绿底 + 网格 + 线路板 ---------- */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(50rem 36rem at 75% 46%, rgba(98, 198, 170, 0.19), transparent 70%),
+    radial-gradient(34rem 28rem at 95% 88%, rgba(208, 150, 86, 0.055), transparent 72%),
+    linear-gradient(180deg, #0c1d18 0%, #08130f 100%);
+}
+
+.backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 52% 48%, #000 38%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 88% at 52% 48%, #000 38%, transparent 100%);
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 88% 84% at 50% 46%, transparent 46%, rgba(0, 0, 0, 0.3) 100%);
+}
+
+.board {
+  position: absolute;
+  aspect-ratio: 1 / 1;
+  background: url("../img/board.svg") center / contain no-repeat;
+}
+
+/* ---------- 四角定位标记 ---------- */
+
+.registration {
+  position: fixed;
+  z-index: 3;
+  width: 18px;
+  height: 18px;
+  color: rgba(142, 214, 193, 0.37);
+  pointer-events: none;
+}
+
+.registration::before,
+.registration::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+
+.registration::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.registration::after {
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.registration--tl {
+  top: 24px;
+  left: 24px;
+}
+
+.registration--tr {
+  top: 24px;
+  right: 24px;
+}
+
+.registration--bl {
+  bottom: 24px;
+  left: 24px;
+}
+
+.registration--br {
+  right: 24px;
+  bottom: 24px;
+}
+
+/* ---------- 共用文字与控件 ---------- */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-family: var(--cn);
+  font-size: clamp(0.72rem, 0.9vw, 0.82rem);
+  line-height: 1;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+.eyebrow__led {
+  flex: none;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--copper);
+  box-shadow:
+    0 0 0 3px rgba(220, 169, 104, 0.1),
+    0 0 14px rgba(220, 169, 104, 0.45);
+  animation: led-pulse 5.5s ease-in-out infinite;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.text-gradient {
+  color: var(--title-fallback);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .text-gradient {
+    background-image: var(--title-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand__name {
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.back-link {
+  color: var(--silver-strong);
+  font-family: var(--cn);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--copper-strong);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* ---------- 动画 ---------- */
+
+@keyframes led-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 响应式与无障碍 ---------- */
+
+@media (max-width: 640px) {
+  .registration {
+    width: 14px;
+    height: 14px;
+  }
+
+  .registration--tl {
+    top: 16px;
+    left: 16px;
+  }
+
+  .registration--tr {
+    top: 16px;
+    right: 16px;
+  }
+
+  .registration--bl {
+    bottom: 16px;
+    left: 16px;
+  }
+
+  .registration--br {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (forced-colors: active) {
+  .text-gradient {
+    background-image: none;
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

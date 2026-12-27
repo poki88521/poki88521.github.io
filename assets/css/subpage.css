@@ -1,0 +1,221 @@
+/* ============================================================
+   第三层：工具 / 导航子页面共用骨架
+   ============================================================ */
+
+.page-tool .board,
+.page-nav .board {
+  top: auto;
+  right: -16vw;
+  bottom: -14vw;
+  width: clamp(26rem, 48vw, 52rem);
+  opacity: 0.16;
+}
+
+.subpage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  max-width: 82rem;
+  padding: clamp(1.25rem, 3vh, 2rem) clamp(1.5rem, 7vw, 7rem) clamp(3rem, 7vh, 5rem);
+}
+
+.subpage__head {
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+}
+
+.subpage__head .kicker {
+  margin-bottom: 1.1rem;
+}
+
+.subpage__title {
+  margin: 0;
+  font-family: var(--cn);
+  font-size: clamp(2.3rem, 4.6vw, 4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+}
+
+.subpage__lead {
+  margin: 0.8rem 0 0;
+  color: var(--ink-soft);
+  font-family: var(--cn);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+}
+
+.subpage__content {
+  margin-top: clamp(1.5rem, 3vh, 2.2rem);
+}
+
+/* ---------- 浅色金属面板 ---------- */
+
+.panel {
+  position: relative;
+  border: 1px solid rgba(208, 228, 220, 0.58);
+  border-radius: 5px;
+  background: linear-gradient(180deg, #213e34, #193128);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 32px rgba(0, 0, 0, 0.18);
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.4rem;
+  width: 2.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--copper-strong), rgba(244, 204, 148, 0));
+}
+
+.panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem 0;
+}
+
+.panel__eyebrow {
+  margin: 0 0 0.45rem;
+  color: var(--silver-muted);
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+}
+
+.panel__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--cn);
+  font-size: clamp(1.6rem, 2.2vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+}
+
+.panel__desc {
+  margin: 0.65rem 0 0;
+  color: #c2d2cb;
+  font-family: var(--cn);
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.panel__body {
+  padding: 0.95rem 1.4rem 1.25rem;
+}
+
+.panel__placeholder {
+  display: grid;
+  min-height: 9rem;
+  margin: 0;
+  padding: 1.5rem;
+  place-items: center;
+  border: 1px dashed rgba(204, 224, 216, 0.18);
+  border-radius: 3px;
+  color: #c2d2cb;
+  font-family: var(--cn);
+  font-size: 0.92rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.25rem);
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tool-grid.tool-grid--capacitor {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.18fr) minmax(0, 0.78fr);
+}
+
+@media (max-width: 1200px) {
+  .tool-grid.tool-grid--capacitor {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tool-grid.tool-grid--capacitor > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1000px) {
+  .tool-grid.tool-grid--capacitor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tool-grid.tool-grid--capacitor > :nth-child(3) {
+    grid-column: auto;
+  }
+}
+
+.tool-grid.tool-grid--capacitor > .panel {
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  .page-tool .board,
+  .page-nav .board {
+    right: -30vw;
+    bottom: -20vw;
+    width: 80vw;
+    opacity: 0.12;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-tool .board,
+  .page-nav .board {
+    right: -55vw;
+    bottom: -28vw;
+    width: 140vw;
+    opacity: 0.12;
+    -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 85%);
+    mask-image: linear-gradient(to top, #000 15%, transparent 85%);
+  }
+
+  .subpage {
+    padding: 1.15rem 1.4rem 2.5rem;
+  }
+
+  .subpage__head {
+    margin-top: 2.25rem;
+  }
+
+  .subpage__lead {
+    font-size: 0.88rem;
+  }
+
+  .subpage__content {
+    margin-top: 1.6rem;
+  }
+
+  .panel__head {
+    padding: 1.15rem 1.05rem 0;
+  }
+
+  .panel::before {
+    left: 1.05rem;
+  }
+
+  .panel__body {
+    padding: 0.9rem 1.05rem 1.15rem;
+  }
+}

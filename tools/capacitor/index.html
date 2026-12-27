@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1b16">
+  <meta name="description" content="三位电容代码换算与 RC 截止频率计算工具。">
+  <title>电容容值计算 · POKI88521个人站</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/subpage.css">
+  <link rel="stylesheet" href="../../assets/css/tool.css">
+</head>
+<body class="page-tool">
+  <div class="backdrop" aria-hidden="true">
+    <div class="board"></div>
+  </div>
+
+  <span class="registration registration--tl" aria-hidden="true"></span>
+  <span class="registration registration--tr" aria-hidden="true"></span>
+  <span class="registration registration--bl" aria-hidden="true"></span>
+  <span class="registration registration--br" aria-hidden="true"></span>
+
+  <main class="subpage">
+    <header class="topbar">
+      <a class="brand" href="../../index.html" aria-label="返回 POKI88521个人站入口">
+        <span class="eyebrow__led" aria-hidden="true"></span>
+        <span class="brand__name">POKI88521</span>
+      </a>
+      <a class="back-link" href="../../hub/index.html">← 返回目录</a>
+    </header>
+
+    <header class="subpage__head">
+      <p class="kicker">03 / TOOL</p>
+      <h1 class="subpage__title text-gradient">电容容值计算</h1>
+      <p class="subpage__lead">三位电容代码换算与 RC 截止频率计算。</p>
+    </header>
+
+    <div class="subpage__content">
+      <div class="tool-grid tool-grid--capacitor">
+        <section class="panel" aria-labelledby="cap-title">
+          <div class="panel__head">
+            <div>
+              <p class="panel__eyebrow">CAP CODE</p>
+              <h2 class="panel__title" id="cap-title">三位代码换算</h2>
+            </div>
+          </div>
+          <div class="panel__body">
+            <div class="formula-card">
+              <p class="formula formula--plain">C = (10a + b) × 10<sup>c</sup> pF</p>
+              <p class="formula__note">a、b、c 为三位代码的数字。</p>
+            </div>
+
+            <form class="tool-form" id="capacitor-form" novalidate>
+              <div class="field">
+                <label class="field__label" for="cap-code">电容代码 abc</label>
+                <div class="field__controls">
+                  <input class="input input--code" id="cap-code" name="code" type="text" inputmode="numeric" maxlength="3" placeholder="例如 103" autocomplete="off" spellcheck="false">
+                  <button class="btn btn--gold" type="submit">转换</button>
+                </div>
+              </div>
+              <div class="quick-row">
+                <span class="quick-row__label">常用代码</span>
+                <button class="chip" type="button" data-code="103">103</button>
+                <button class="chip" type="button" data-code="104">104</button>
+                <button class="chip" type="button" data-code="105">105</button>
+              </div>
+            </form>
+
+            <noscript>
+              <p class="tool-note">需要启用 JavaScript 才能使用电容换算工具。</p>
+            </noscript>
+            <p class="tool-error" id="capacitor-error" role="alert" hidden></p>
+            <div class="tool-result" id="capacitor-result" aria-live="polite" hidden>
+              <p class="tool-result__label" id="capacitor-result-code"></p>
+              <p class="tool-result__value" id="capacitor-value"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="cutoff-title">
+          <div class="panel__head">
+            <div>
+              <p class="panel__eyebrow">RC FILTER</p>
+              <h2 class="panel__title" id="cutoff-title">截止频率</h2>
+            </div>
+          </div>
+          <div class="panel__body">
+            <div class="formula-card">
+              <p class="formula" aria-label="f c 等于 1 除以 2πRC">
+                <span>f<sub>c</sub> =</span>
+                <span class="formula__frac" aria-hidden="true">
+                  <span>1</span>
+                  <span>2πRC</span>
+                </span>
+              </p>
+              <p class="formula__note">一阶 RC 滤波器；计算时 R 用 Ω、C 用 F，结果单位为 Hz。</p>
+            </div>
+
+            <form class="tool-form" id="cutoff-form" novalidate>
+              <div class="cutoff-fields">
+                <div class="cutoff-field" data-field="r">
+                  <div class="cutoff-field__head">
+                    <label class="field__label" for="cutoff-r">电阻 R（Ω）</label>
+                    <div class="segmented segmented--compact" role="group" aria-label="电阻输入模式">
+                      <button class="segmented__btn" type="button" data-mode="prefix" aria-pressed="true">词头</button>
+                      <button class="segmented__btn" type="button" data-mode="exponent" aria-pressed="false">倍率</button>
+                    </div>
+                  </div>
+                  <div class="cutoff-field__controls">
+                    <input class="input" id="cutoff-r" name="r" type="number" min="0" step="any" value="10" inputmode="decimal">
+                    <div class="cutoff-control" data-mode="prefix">
+                      <select class="select" id="cutoff-r-prefix" aria-label="电阻单位">
+                        <option value="1" data-exponent="0">Ω</option>
+                        <option value="1000" data-exponent="3" selected>kΩ</option>
+                        <option value="1000000" data-exponent="6">MΩ</option>
+                      </select>
+                    </div>
+                    <div class="cutoff-control cutoff-power" data-mode="exponent" hidden>
+                      <span class="cutoff-power__base">×10<sup>n</sup></span>
+                      <input class="input input--exp" id="cutoff-r-exp" name="r-exp" type="number" step="any" value="3" placeholder="n" inputmode="decimal" aria-label="电阻倍率指数 n">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cutoff-field" data-field="c">
+                  <div class="cutoff-field__head">
+                    <label class="field__label" for="cutoff-c">电容 C（F）</label>
+                    <div class="segmented segmented--compact" role="group" aria-label="电容输入模式">
+                      <button class="segmented__btn" type="button" data-mode="prefix" aria-pressed="true">词头</button>
+                      <button class="segmented__btn" type="button" data-mode="exponent" aria-pressed="false">倍率</button>
+                    </div>
+                  </div>
+                  <div class="cutoff-field__controls">
+                    <input class="input" id="cutoff-c" name="c" type="number" min="0" step="any" value="100" inputmode="decimal">
+                    <div class="cutoff-control" data-mode="prefix">
+                      <select class="select" id="cutoff-c-prefix" aria-label="电容单位">
+                        <option value="1" data-exponent="0">F</option>
+                        <option value="0.001" data-exponent="-3">mF</option>
+                        <option value="0.000001" data-exponent="-6">uF</option>
+                        <option value="0.000000001" data-exponent="-9" selected>nF</option>
+                        <option value="0.000000000001" data-exponent="-12">pF</option>
+                      </select>
+                    </div>
+                    <div class="cutoff-control cutoff-power" data-mode="exponent" hidden>
+                      <span class="cutoff-power__base">×10<sup>n</sup></span>
+                      <input class="input input--exp" id="cutoff-c-exp" name="c-exp" type="number" step="any" value="-9" placeholder="n" inputmode="decimal" aria-label="电容倍率指数 n">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tool-actions">
+                <button class="btn btn--gold" type="submit">计算</button>
+              </div>
+            </form>
+
+            <noscript>
+              <p class="tool-note">需要启用 JavaScript 才能使用截止频率计算。</p>
+            </noscript>
+            <p class="tool-error" id="cutoff-error" role="alert" hidden></p>
+            <div class="tool-result" id="cutoff-result" aria-live="polite" hidden>
+              <p class="tool-result__label">截止频率</p>
+              <p class="tool-result__value" id="cutoff-value"></p>
+              <p class="tool-result__formula" id="cutoff-formula"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="prefix-title">
+          <div class="panel__head">
+            <div>
+              <p class="panel__eyebrow">PREFIX TABLE</p>
+              <h2 class="panel__title" id="prefix-title">词头表</h2>
+            </div>
+          </div>
+          <div class="panel__body">
+            <div class="prefix-table-wrap">
+              <table class="prefix-table" aria-label="常用词头表">
+                <thead>
+                  <tr>
+                    <th scope="col">符号</th>
+                    <th scope="col">中文</th>
+                    <th scope="col">倍数</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">m</th>
+                    <td>毫</td>
+                    <td>10⁻³</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">u</th>
+                    <td>微</td>
+                    <td>10⁻⁶</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">n</th>
+                    <td>纳</td>
+                    <td>10⁻⁹</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">p</th>
+                    <td>皮</td>
+                    <td>10⁻¹²</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">k</th>
+                    <td>千</td>
+                    <td>10³</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">M</th>
+                    <td>兆</td>
+                    <td>10⁶</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tool-note">F、Ω 为基准（10⁰）；m/u/n/p 用于电容，k/M 用于电阻。</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/capacitor.js" defer></script>
+</body>
+</html>

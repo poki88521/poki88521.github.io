@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="pad-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f2c68b" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#f2c68b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    .chip-body {
+      fill: rgba(7, 24, 19, .45);
+      stroke: rgba(150, 220, 199, .20);
+      stroke-width: 2.2;
+    }
+    .die {
+      fill: none;
+      stroke: rgba(150, 220, 199, .11);
+      stroke-width: 1.5;
+    }
+    .pin-one {
+      fill: #dca968;
+      opacity: .55;
+    }
+    .pins {
+      fill: none;
+      stroke: rgba(150, 220, 199, .23);
+      stroke-width: 3.5;
+    }
+    .traces {
+      fill: none;
+      stroke: rgba(139, 211, 189, .28);
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .trace-copper {
+      stroke: rgba(224, 172, 108, .4);
+    }
+    .vias {
+      fill: #0a1a15;
+      stroke: rgba(150, 220, 199, .43);
+      stroke-width: 2;
+    }
+    .copper-glow {
+      opacity: .9;
+    }
+    .copper-pad {
+      fill: #dca968;
+      opacity: .95;
+      filter: drop-shadow(0 0 5px rgba(242, 198, 139, .4));
+    }
+  </style>
+
+  <g class="chip">
+    <rect class="chip-body" x="476" y="286" width="240" height="240" rx="18"/>
+    <rect class="die" x="514" y="324" width="164" height="164" rx="8"/>
+    <circle class="pin-one" cx="498" cy="308" r="4"/>
+    <path class="pins" d="M452 310h24 M452 334h24 M452 358h24 M452 382h24 M452 406h24 M452 430h24 M452 454h24 M452 478h24 M452 502h24 M716 310h24 M716 334h24 M716 358h24 M716 382h24 M716 406h24 M716 430h24 M716 454h24 M716 478h24 M716 502h24 M500 262v24 M524 262v24 M548 262v24 M572 262v24 M596 262v24 M620 262v24 M644 262v24 M668 262v24 M692 262v24 M500 526v24 M524 526v24 M548 526v24 M572 526v24 M596 526v24 M620 526v24 M644 526v24 M668 526v24 M692 526v24"/>
+  </g>
+
+  <g class="traces">
+    <path class="trace-copper" d="M452 310H388L316 238V150L270 104H180"/>
+    <path d="M452 358H356L276 438V578L214 640H84"/>
+    <path d="M452 406H384L330 460V548L290 588H168"/>
+    <path d="M452 454H400L360 494V632L318 674H236"/>
+    <path d="M548 262V194L488 134H330"/>
+    <path d="M644 262V214L604 174H430"/>
+    <path d="M596 550V604L638 646H760"/>
+  </g>
+
+  <g class="vias">
+    <circle cx="84" cy="640" r="9"/>
+    <circle cx="168" cy="588" r="9"/>
+    <circle cx="236" cy="674" r="9"/>
+    <circle cx="330" cy="134" r="9"/>
+    <circle cx="430" cy="174" r="9"/>
+    <circle cx="760" cy="646" r="9"/>
+  </g>
+
+  <circle class="copper-glow" cx="180" cy="104" r="34" fill="url(#pad-glow)"/>
+  <circle class="copper-pad" cx="180" cy="104" r="9"/>
+</svg>
