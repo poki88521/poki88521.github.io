@@ -1,0 +1,167 @@
+{
+  "common": {
+    "brand": "POKI88521",
+    "backToHome": "← 返回入口",
+    "backToDirectory": "← 返回目录"
+  },
+  "home": {
+    "pageTitle": "POKI88521个人站",
+    "eyebrow": "电子设计 / 工具速查 / 项目记录",
+    "title": "POKI88521",
+    "subtitle": "个人站",
+    "enter": "进入"
+  },
+  "hub": {
+    "pageTitle": "目录 · POKI88521个人站",
+    "kicker": "02 / DIRECTORY",
+    "title": "目录",
+    "hint": "点击栏目展开内容",
+    "tools": {
+      "eyebrow": "TOOLS",
+      "title": "工具",
+      "desc": "电子设计开发工具与资料速查。",
+      "count": "5 项",
+      "items": {
+        "resistor": "电阻色环对照",
+        "capacitor": "电容容值计算",
+        "pinout": "芯片引脚定义速查",
+        "nominal": "标称值查询与使用",
+        "random": "随机数生成器"
+      }
+    },
+    "navigation": {
+      "eyebrow": "NAVIGATION",
+      "title": "导航",
+      "desc": "常用网址导航与搜索。",
+      "count": "1 项",
+      "linkTitle": "导航页"
+    },
+    "other": {
+      "eyebrow": "OTHER",
+      "title": "其他",
+      "desc": "暂时保留，之后再补充。",
+      "count": "预留",
+      "placeholder": "此栏目暂时留空，之后再补充。"
+    }
+  },
+  "navigation": {
+    "pageTitle": "导航页 · POKI88521个人站",
+    "kicker": "03 / NAVIGATION",
+    "title": "导航页",
+    "lead": "常用网站入口；按网站名、简介或分类搜索。",
+    "searchLabel": "搜索网站",
+    "searchPlaceholder": "输入网站名、简介或分类"
+  },
+  "resistor": {
+    "pageTitle": "电阻色环对照 · POKI88521个人站",
+    "kicker": "03 / TOOL",
+    "title": "电阻色环对照",
+    "lead": "4 环 / 5 环插件电阻的色环与阻值互查。",
+    "forward": {
+      "eyebrow": "RESISTOR",
+      "title": "色环 → 阻值",
+      "mode4": "4 环",
+      "mode5": "5 环",
+      "note": "点击每一环的颜色，选好后按“确定”。",
+      "confirm": "确定"
+    },
+    "colorTable": {
+      "eyebrow": "COLOR TABLE",
+      "title": "颜色表",
+      "columnColor": "颜色",
+      "columnDigit": "数字",
+      "columnMultiplier": "倍率",
+      "columnTolerance": "误差",
+      "note": "4 环误差环仅金 / 银；5 环可使用表中全部误差色。"
+    },
+    "reverse": {
+      "eyebrow": "REVERSE",
+      "title": "阻值 → 色环",
+      "valueLabel": "阻值",
+      "ringsLabel": "环数",
+      "note": "只接受标称值：4 环按 E24，5 环按 E24 / E48 / E96 / E192。4 环默认误差金（±5%），5 环默认误差棕（±1%）。",
+      "convert": "转换"
+    }
+  },
+  "capacitor": {
+    "pageTitle": "电容容值计算 · POKI88521个人站",
+    "kicker": "03 / TOOL",
+    "title": "电容容值计算",
+    "lead": "三位电容代码换算与 RC 截止频率计算。",
+    "code": {
+      "eyebrow": "CAP CODE",
+      "title": "三位代码换算",
+      "formulaNote": "a、b、c 为三位代码的数字。",
+      "inputLabel": "电容代码 abc",
+      "inputPlaceholder": "例如 103",
+      "convert": "转换",
+      "quickLabel": "常用代码"
+    },
+    "cutoff": {
+      "eyebrow": "RC FILTER",
+      "title": "截止频率",
+      "formulaNote": "一阶 RC 滤波器；计算时 R 用 Ω、C 用 F，结果单位为 Hz。",
+      "resistorLabel": "电阻 R（Ω）",
+      "capacitorLabel": "电容 C（F）",
+      "modePrefix": "词头",
+      "modeExponent": "倍率",
+      "calculate": "计算",
+      "resultLabel": "截止频率"
+    },
+    "prefixTable": {
+      "eyebrow": "PREFIX TABLE",
+      "title": "词头表",
+      "columnSymbol": "符号",
+      "columnChinese": "中文",
+      "columnMultiplier": "倍数",
+      "note": "F、Ω 为基准（10⁰）；m/u/n/p 用于电容，k/M 用于电阻。"
+    }
+  },
+  "pinout": {
+    "pageTitle": "芯片引脚定义速查 · POKI88521个人站",
+    "kicker": "03 / TOOL",
+    "title": "芯片引脚定义速查",
+    "lead": "搜索芯片引脚资料：芯片名、类型、基本信息和图片。",
+    "searchLabel": "搜索芯片引脚",
+    "searchPlaceholder": "输入芯片名、类型或关键词"
+  },
+  "nominal": {
+    "pageTitle": "标称值查询与使用 · POKI88521个人站",
+    "kicker": "03 / TOOL",
+    "title": "标称值查询与使用",
+    "lead": "目前仅支持 ±5%（E24）标称值。",
+    "lookup": {
+      "eyebrow": "E24 / ±5%",
+      "title": "查找标称值",
+      "note": "输入目标阻值，返回最接近的 E24 标称值。",
+      "valueLabel": "目标阻值",
+      "valuePlaceholder": "例如 4.73",
+      "button": "查找",
+      "resultLabel": "最接近的 5% 标称值"
+    },
+    "table": {
+      "eyebrow": "E24 TABLE",
+      "title": "5% 标称值表",
+      "note": "表中为基数；实际标称值 = 基数 ×10ⁿ（n 为整数）。例如 4.7 ×10³ = 4.7 kΩ。"
+    }
+  },
+  "random": {
+    "pageTitle": "随机数生成器 · POKI88521个人站",
+    "kicker": "03 / TOOL",
+    "title": "随机数生成器",
+    "lead": "生成指定范围内的随机整数。",
+    "range": {
+      "eyebrow": "RANDOM",
+      "title": "生成范围",
+      "minLabel": "最小值",
+      "maxLabel": "最大值",
+      "countLabel": "生成数量",
+      "note": "支持负数；结果是包含两端点的整数。一次最多生成 50 个，结果允许重复。",
+      "button": "生成随机数"
+    },
+    "result": {
+      "eyebrow": "RESULT",
+      "title": "结果"
+    }
+  }
+}

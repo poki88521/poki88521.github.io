@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-content-root="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b1b16">
   <meta name="description" content="生成指定范围内的随机整数。">
-  <title>随机数生成器 · POKI88521个人站</title>
+  <title data-content="random.pageTitle">随机数生成器 · POKI88521个人站</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/subpage.css">
@@ -26,15 +26,15 @@
     <header class="topbar">
       <a class="brand" href="../../index.html" aria-label="返回 POKI88521个人站入口">
         <span class="eyebrow__led" aria-hidden="true"></span>
-        <span class="brand__name">POKI88521</span>
+        <span class="brand__name" data-content="common.brand">POKI88521</span>
       </a>
-      <a class="back-link" href="../../hub/index.html">← 返回目录</a>
+      <a class="back-link" href="../../hub/index.html" data-content="common.backToDirectory">← 返回目录</a>
     </header>
 
     <header class="subpage__head">
-      <p class="kicker">03 / TOOL</p>
-      <h1 class="subpage__title text-gradient">随机数生成器</h1>
-      <p class="subpage__lead">生成指定范围内的随机整数。</p>
+      <p class="kicker" data-content="random.kicker">03 / TOOL</p>
+      <h1 class="subpage__title text-gradient" data-content="random.title">随机数生成器</h1>
+      <p class="subpage__lead" data-content="random.lead">生成指定范围内的随机整数。</p>
     </header>
 
     <div class="subpage__content">
@@ -42,29 +42,29 @@
         <section class="panel" aria-labelledby="random-range-title">
           <div class="panel__head">
             <div>
-              <p class="panel__eyebrow">RANDOM</p>
-              <h2 class="panel__title" id="random-range-title">生成范围</h2>
+              <p class="panel__eyebrow" data-content="random.range.eyebrow">RANDOM</p>
+              <h2 class="panel__title" id="random-range-title" data-content="random.range.title">生成范围</h2>
             </div>
           </div>
           <div class="panel__body">
             <form class="tool-form" id="random-form" novalidate>
               <div class="form-grid form-grid--three">
                 <div class="field">
-                  <label class="field__label" for="random-min">最小值</label>
+                  <label class="field__label" for="random-min" data-content="random.range.minLabel">最小值</label>
                   <input class="input" id="random-min" name="min" type="number" step="1" value="1" inputmode="numeric">
                 </div>
                 <div class="field">
-                  <label class="field__label" for="random-max">最大值</label>
+                  <label class="field__label" for="random-max" data-content="random.range.maxLabel">最大值</label>
                   <input class="input" id="random-max" name="max" type="number" step="1" value="100" inputmode="numeric">
                 </div>
                 <div class="field">
-                  <label class="field__label" for="random-count">生成数量</label>
+                  <label class="field__label" for="random-count" data-content="random.range.countLabel">生成数量</label>
                   <input class="input" id="random-count" name="count" type="number" min="1" max="50" step="1" value="1" inputmode="numeric">
                 </div>
               </div>
-              <p class="tool-note">支持负数；结果是包含两端点的整数。一次最多生成 50 个，结果允许重复。</p>
+              <p class="tool-note" data-content="random.range.note">支持负数；结果是包含两端点的整数。一次最多生成 50 个，结果允许重复。</p>
               <div class="tool-actions">
-                <button class="btn btn--gold" type="submit">生成随机数</button>
+                <button class="btn btn--gold" type="submit" data-content="random.range.button">生成随机数</button>
               </div>
             </form>
             <p class="tool-error" id="random-error" role="alert" hidden></p>
@@ -74,8 +74,8 @@
         <section class="panel" aria-labelledby="random-result-title">
           <div class="panel__head">
             <div>
-              <p class="panel__eyebrow">RESULT</p>
-              <h2 class="panel__title" id="random-result-title">结果</h2>
+              <p class="panel__eyebrow" data-content="random.result.eyebrow">RESULT</p>
+              <h2 class="panel__title" id="random-result-title" data-content="random.result.title">结果</h2>
             </div>
           </div>
           <div class="panel__body">
@@ -92,6 +92,7 @@
     </div>
   </main>
 
+  <script src="../../assets/js/content.js" defer></script>
   <script src="../../assets/js/random.js" defer></script>
 </body>
 </html>

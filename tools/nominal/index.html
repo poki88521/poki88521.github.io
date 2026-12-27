@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-content-root="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b1b16">
   <meta name="description" content="E24（±5%）标称值表与最近标称值查找。">
-  <title>标称值查询与使用 · POKI88521个人站</title>
+  <title data-content="nominal.pageTitle">标称值查询与使用 · POKI88521个人站</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/subpage.css">
@@ -26,15 +26,15 @@
     <header class="topbar">
       <a class="brand" href="../../index.html" aria-label="返回 POKI88521个人站入口">
         <span class="eyebrow__led" aria-hidden="true"></span>
-        <span class="brand__name">POKI88521</span>
+        <span class="brand__name" data-content="common.brand">POKI88521</span>
       </a>
-      <a class="back-link" href="../../hub/index.html">← 返回目录</a>
+      <a class="back-link" href="../../hub/index.html" data-content="common.backToDirectory">← 返回目录</a>
     </header>
 
     <header class="subpage__head">
-      <p class="kicker">03 / TOOL</p>
-      <h1 class="subpage__title text-gradient">标称值查询与使用</h1>
-      <p class="subpage__lead">目前仅支持 ±5%（E24）标称值。</p>
+      <p class="kicker" data-content="nominal.kicker">03 / TOOL</p>
+      <h1 class="subpage__title text-gradient" data-content="nominal.title">标称值查询与使用</h1>
+      <p class="subpage__lead" data-content="nominal.lead">目前仅支持 ±5%（E24）标称值。</p>
     </header>
 
     <div class="subpage__content">
@@ -42,17 +42,17 @@
         <section class="panel" aria-labelledby="nominal-lookup-title">
           <div class="panel__head">
             <div>
-              <p class="panel__eyebrow">E24 / ±5%</p>
-              <h2 class="panel__title" id="nominal-lookup-title">查找标称值</h2>
+              <p class="panel__eyebrow" data-content="nominal.lookup.eyebrow">E24 / ±5%</p>
+              <h2 class="panel__title" id="nominal-lookup-title" data-content="nominal.lookup.title">查找标称值</h2>
             </div>
           </div>
           <div class="panel__body">
-            <p class="tool-note">输入目标阻值，返回最接近的 E24 标称值。</p>
+            <p class="tool-note" data-content="nominal.lookup.note">输入目标阻值，返回最接近的 E24 标称值。</p>
             <form class="tool-form" id="nominal-form" novalidate>
               <div class="field">
-                <label class="field__label" for="nominal-value">目标阻值</label>
+                <label class="field__label" for="nominal-value" data-content="nominal.lookup.valueLabel">目标阻值</label>
                 <div class="field__controls">
-                  <input class="input" id="nominal-value" name="value" type="number" min="0" step="any" placeholder="例如 4.73" inputmode="decimal">
+                  <input class="input" id="nominal-value" name="value" type="number" min="0" step="any" placeholder="例如 4.73" data-content-placeholder="nominal.lookup.valuePlaceholder" inputmode="decimal">
                   <select class="select" id="nominal-unit" aria-label="阻值单位">
                     <option value="1">Ω</option>
                     <option value="1000" selected>kΩ</option>
@@ -61,7 +61,7 @@
                 </div>
               </div>
               <div class="tool-actions">
-                <button class="btn btn--gold" type="submit">查找</button>
+                <button class="btn btn--gold" type="submit" data-content="nominal.lookup.button">查找</button>
               </div>
             </form>
 
@@ -70,7 +70,7 @@
             </noscript>
             <p class="tool-error" id="nominal-error" role="alert" hidden></p>
             <div class="tool-result" id="nominal-result" aria-live="polite" hidden>
-              <p class="tool-result__label">最接近的 5% 标称值</p>
+              <p class="tool-result__label" data-content="nominal.lookup.resultLabel">最接近的 5% 标称值</p>
               <p class="tool-result__value" id="nominal-result-value"></p>
               <p class="tool-result__secondary" id="nominal-result-note"></p>
             </div>
@@ -80,8 +80,8 @@
         <section class="panel" aria-labelledby="nominal-table-title">
           <div class="panel__head">
             <div>
-              <p class="panel__eyebrow">E24 TABLE</p>
-              <h2 class="panel__title" id="nominal-table-title">5% 标称值表</h2>
+              <p class="panel__eyebrow" data-content="nominal.table.eyebrow">E24 TABLE</p>
+              <h2 class="panel__title" id="nominal-table-title" data-content="nominal.table.title">5% 标称值表</h2>
             </div>
           </div>
           <div class="panel__body">
@@ -90,13 +90,14 @@
                 <tbody id="nominal-table-body"></tbody>
               </table>
             </div>
-            <p class="tool-note">表中为基数；实际标称值 = 基数 ×10ⁿ（n 为整数）。例如 4.7 ×10³ = 4.7 kΩ。</p>
+            <p class="tool-note" data-content="nominal.table.note">表中为基数；实际标称值 = 基数 ×10ⁿ（n 为整数）。例如 4.7 ×10³ = 4.7 kΩ。</p>
           </div>
         </section>
       </div>
     </div>
   </main>
 
+  <script src="../../assets/js/content.js" defer></script>
   <script src="../../assets/js/nominal.js" defer></script>
 </body>
 </html>

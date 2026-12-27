@@ -3,7 +3,8 @@
    ============================================================ */
 
 .page-tool .board,
-.page-nav .board {
+.page-nav .board,
+.page-project .board {
   top: auto;
   right: -16vw;
   bottom: -14vw;
@@ -172,7 +173,8 @@
 
 @media (max-width: 960px) {
   .page-tool .board,
-  .page-nav .board {
+  .page-nav .board,
+  .page-project .board {
     right: -30vw;
     bottom: -20vw;
     width: 80vw;
@@ -182,7 +184,8 @@
 
 @media (max-width: 640px) {
   .page-tool .board,
-  .page-nav .board {
+  .page-nav .board,
+  .page-project .board {
     right: -55vw;
     bottom: -28vw;
     width: 140vw;

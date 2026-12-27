@@ -1,0 +1,101 @@
+/* ============================================================
+   项目入口页
+   ============================================================ */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.25rem);
+  align-items: stretch;
+}
+
+.project-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 13rem;
+  padding: 1.25rem 1.35rem 1.15rem;
+  overflow: hidden;
+  border: 1px solid rgba(208, 228, 220, 0.58);
+  border-radius: 5px;
+  background: linear-gradient(180deg, #213e34, #193128);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 32px rgba(0, 0, 0, 0.18);
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.project-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.35rem;
+  width: 2.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--copper-strong), rgba(244, 204, 148, 0));
+}
+
+.project-page:hover {
+  border-color: rgba(228, 188, 122, 0.75);
+  transform: translateY(-2px);
+}
+
+.project-page:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.project-page__eyebrow {
+  margin: 0;
+  color: var(--silver-muted);
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+}
+
+.project-page__title {
+  margin: 0.75rem 0 0;
+  color: var(--ink);
+  font-family: var(--cn);
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+}
+
+.project-page__desc {
+  margin: 0.7rem 0 0;
+  color: #c2d2cb;
+  font-family: var(--cn);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.project-page__arrow {
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--copper-strong);
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+}
+
+.project-note {
+  margin: 1.1rem 0 0;
+  color: var(--silver-muted);
+  font-family: var(--cn);
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+@media (max-width: 640px) {
+  .project-page {
+    min-height: auto;
+  }
+}

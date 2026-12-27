@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-content-root="../../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b1b16">
   <meta name="description" content="三位电容代码换算与 RC 截止频率计算工具。">
-  <title>电容容值计算 · POKI88521个人站</title>
+  <title data-content="capacitor.pageTitle">电容容值计算 · POKI88521个人站</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/subpage.css">
@@ -26,15 +26,15 @@
     <header class="topbar">
       <a class="brand" href="../../index.html" aria-label="返回 POKI88521个人站入口">
         <span class="eyebrow__led" aria-hidden="true"></span>
-        <span class="brand__name">POKI88521</span>
+        <span class="brand__name" data-content="common.brand">POKI88521</span>
       </a>
-      <a class="back-link" href="../../hub/index.html">← 返回目录</a>
+      <a class="back-link" href="../../hub/index.html" data-content="common.backToDirectory">← 返回目录</a>
     </header>
 
     <header class="subpage__head">
-      <p class="kicker">03 / TOOL</p>
-      <h1 class="subpage__title text-gradient">电容容值计算</h1>
-      <p class="subpage__lead">三位电容代码换算与 RC 截止频率计算。</p>
+      <p class="kicker" data-content="capacitor.kicker">03 / TOOL</p>
+      <h1 class="subpage__title text-gradient" data-content="capacitor.title">电容容值计算</h1>
+      <p class="subpage__lead" data-content="capacitor.lead">三位电容代码换算与 RC 截止频率计算。</p>
     </header>
 
     <div class="subpage__content">
@@ -42,26 +42,26 @@
         <section class="panel" aria-labelledby="cap-title">
           <div class="panel__head">
             <div>
-              <p class="panel__eyebrow">CAP CODE</p>
-              <h2 class="panel__title" id="cap-title">三位代码换算</h2>
+              <p class="panel__eyebrow" data-content="capacitor.code.eyebrow">CAP CODE</p>
+              <h2 class="panel__title" id="cap-title" data-content="capacitor.code.title">三位代码换算</h2>
             </div>
           </div>
           <div class="panel__body">
             <div class="formula-card">
               <p class="formula formula--plain">C = (10a + b) × 10<sup>c</sup> pF</p>
-              <p class="formula__note">a、b、c 为三位代码的数字。</p>
+              <p class="formula__note" data-content="capacitor.code.formulaNote">a、b、c 为三位代码的数字。</p>
             </div>
 
             <form class="tool-form" id="capacitor-form" novalidate>
               <div class="field">
-                <label class="field__label" for="cap-code">电容代码 abc</label>
+                <label class="field__label" for="cap-code" data-content="capacitor.code.inputLabel">电容代码 abc</label>
                 <div class="field__controls">
-                  <input class="input input--code" id="cap-code" name="code" type="text" inputmode="numeric" maxlength="3" placeholder="例如 103" autocomplete="off" spellcheck="false">
-                  <button class="btn btn--gold" type="submit">转换</button>
+                  <input class="input input--code" id="cap-code" name="code" type="text" inputmode="numeric" maxlength="3" placeholder="例如 103" data-content-placeholder="capacitor.code.inputPlaceholder" autocomplete="off" spellcheck="false">
+                  <button class="btn btn--gold" type="submit" data-content="capacitor.code.convert">转换</button>
                 </div>
               </div>
               <div class="quick-row">
-                <span class="quick-row__label">常用代码</span>
+                <span class="quick-row__label" data-content="capacitor.code.quickLabel">常用代码</span>
                 <button class="chip" type="button" data-code="103">103</button>
                 <button class="chip" type="button" data-code="104">104</button>
                 <button class="chip" type="button" data-code="105">105</button>
@@ -82,8 +82,8 @@
         <section class="panel" aria-labelledby="cutoff-title">
           <div class="panel__head">
             <div>
-              <p class="panel__eyebrow">RC FILTER</p>
-              <h2 class="panel__title" id="cutoff-title">截止频率</h2>
+              <p class="panel__eyebrow" data-content="capacitor.cutoff.eyebrow">RC FILTER</p>
+              <h2 class="panel__title" id="cutoff-title" data-content="capacitor.cutoff.title">截止频率</h2>
             </div>
           </div>
           <div class="panel__body">
@@ -95,17 +95,17 @@
                   <span>2πRC</span>
                 </span>
               </p>
-              <p class="formula__note">一阶 RC 滤波器；计算时 R 用 Ω、C 用 F，结果单位为 Hz。</p>
+              <p class="formula__note" data-content="capacitor.cutoff.formulaNote">一阶 RC 滤波器；计算时 R 用 Ω、C 用 F，结果单位为 Hz。</p>
             </div>
 
             <form class="tool-form" id="cutoff-form" novalidate>
               <div class="cutoff-fields">
                 <div class="cutoff-field" data-field="r">
                   <div class="cutoff-field__head">
-                    <label class="field__label" for="cutoff-r">电阻 R（Ω）</label>
+                    <label class="field__label" for="cutoff-r" data-content="capacitor.cutoff.resistorLabel">电阻 R（Ω）</label>
                     <div class="segmented segmented--compact" role="group" aria-label="电阻输入模式">
-                      <button class="segmented__btn" type="button" data-mode="prefix" aria-pressed="true">词头</button>
-                      <button class="segmented__btn" type="button" data-mode="exponent" aria-pressed="false">倍率</button>
+                      <button class="segmented__btn" type="button" data-mode="prefix" aria-pressed="true" data-content="capacitor.cutoff.modePrefix">词头</button>
+                      <button class="segmented__btn" type="button" data-mode="exponent" aria-pressed="false" data-content="capacitor.cutoff.modeExponent">倍率</button>
                     </div>
                   </div>
                   <div class="cutoff-field__controls">
@@ -126,10 +126,10 @@
 
                 <div class="cutoff-field" data-field="c">
                   <div class="cutoff-field__head">
-                    <label class="field__label" for="cutoff-c">电容 C（F）</label>
+                    <label class="field__label" for="cutoff-c" data-content="capacitor.cutoff.capacitorLabel">电容 C（F）</label>
                     <div class="segmented segmented--compact" role="group" aria-label="电容输入模式">
-                      <button class="segmented__btn" type="button" data-mode="prefix" aria-pressed="true">词头</button>
-                      <button class="segmented__btn" type="button" data-mode="exponent" aria-pressed="false">倍率</button>
+                      <button class="segmented__btn" type="button" data-mode="prefix" aria-pressed="true" data-content="capacitor.cutoff.modePrefix">词头</button>
+                      <button class="segmented__btn" type="button" data-mode="exponent" aria-pressed="false" data-content="capacitor.cutoff.modeExponent">倍率</button>
                     </div>
                   </div>
                   <div class="cutoff-field__controls">
@@ -151,7 +151,7 @@
                 </div>
               </div>
               <div class="tool-actions">
-                <button class="btn btn--gold" type="submit">计算</button>
+                <button class="btn btn--gold" type="submit" data-content="capacitor.cutoff.calculate">计算</button>
               </div>
             </form>
 
@@ -160,7 +160,7 @@
             </noscript>
             <p class="tool-error" id="cutoff-error" role="alert" hidden></p>
             <div class="tool-result" id="cutoff-result" aria-live="polite" hidden>
-              <p class="tool-result__label">截止频率</p>
+              <p class="tool-result__label" data-content="capacitor.cutoff.resultLabel">截止频率</p>
               <p class="tool-result__value" id="cutoff-value"></p>
               <p class="tool-result__formula" id="cutoff-formula"></p>
             </div>
@@ -170,8 +170,8 @@
         <section class="panel" aria-labelledby="prefix-title">
           <div class="panel__head">
             <div>
-              <p class="panel__eyebrow">PREFIX TABLE</p>
-              <h2 class="panel__title" id="prefix-title">词头表</h2>
+              <p class="panel__eyebrow" data-content="capacitor.prefixTable.eyebrow">PREFIX TABLE</p>
+              <h2 class="panel__title" id="prefix-title" data-content="capacitor.prefixTable.title">词头表</h2>
             </div>
           </div>
           <div class="panel__body">
@@ -179,9 +179,9 @@
               <table class="prefix-table" aria-label="常用词头表">
                 <thead>
                   <tr>
-                    <th scope="col">符号</th>
-                    <th scope="col">中文</th>
-                    <th scope="col">倍数</th>
+                    <th scope="col" data-content="capacitor.prefixTable.columnSymbol">符号</th>
+                    <th scope="col" data-content="capacitor.prefixTable.columnChinese">中文</th>
+                    <th scope="col" data-content="capacitor.prefixTable.columnMultiplier">倍数</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -218,13 +218,14 @@
                 </tbody>
               </table>
             </div>
-            <p class="tool-note">F、Ω 为基准（10⁰）；m/u/n/p 用于电容，k/M 用于电阻。</p>
+            <p class="tool-note" data-content="capacitor.prefixTable.note">F、Ω 为基准（10⁰）；m/u/n/p 用于电容，k/M 用于电阻。</p>
           </div>
         </section>
       </div>
     </div>
   </main>
 
+  <script src="../../assets/js/content.js" defer></script>
   <script src="../../assets/js/capacitor.js" defer></script>
 </body>
 </html>

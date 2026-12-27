@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-content-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b1b16">
   <meta name="description" content="POKI88521个人站目录。">
-  <title>目录 · POKI88521个人站</title>
+  <title data-content="hub.pageTitle">目录 · POKI88521个人站</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/directory.css">
@@ -25,18 +25,18 @@
     <header class="topbar">
       <a class="brand" href="../index.html" aria-label="返回 POKI88521个人站入口">
         <span class="eyebrow__led" aria-hidden="true"></span>
-        <span class="brand__name">POKI88521</span>
+        <span class="brand__name" data-content="common.brand">POKI88521</span>
       </a>
-      <a class="back-link" href="../index.html">← 返回入口</a>
+      <a class="back-link" href="../index.html" data-content="common.backToHome">← 返回入口</a>
     </header>
 
     <div class="directory__grid">
       <aside class="directory__aside">
         <header class="directory__intro">
-          <p class="kicker">02 / DIRECTORY</p>
-          <h1 class="directory__title text-gradient">目录</h1>
+          <p class="kicker" data-content="hub.kicker">02 / DIRECTORY</p>
+          <h1 class="directory__title text-gradient" data-content="hub.title">目录</h1>
         </header>
-        <p class="directory__hint">点击栏目展开内容</p>
+        <p class="directory__hint" data-content="hub.hint">点击栏目展开内容</p>
       </aside>
 
       <section class="directory__sections" aria-label="栏目">
@@ -44,12 +44,12 @@
           <summary class="fold__summary">
             <span class="fold__no" aria-hidden="true">01</span>
             <span class="fold__main">
-              <span class="fold__eyebrow">TOOLS</span>
-              <span class="fold__title">工具</span>
-              <span class="fold__desc">电子设计开发工具与资料速查。</span>
+              <span class="fold__eyebrow" data-content="hub.tools.eyebrow">TOOLS</span>
+              <span class="fold__title" data-content="hub.tools.title">工具</span>
+              <span class="fold__desc" data-content="hub.tools.desc">电子设计开发工具与资料速查。</span>
             </span>
             <span class="fold__side">
-              <span class="fold__count">5 项</span>
+              <span class="fold__count" data-content="hub.tools.count">5 项</span>
               <span class="fold__toggle" aria-hidden="true">
                 <svg viewBox="0 0 20 20" width="16" height="16" fill="none" focusable="false">
                   <path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -62,35 +62,35 @@
               <li>
                 <a class="item item--link" href="../tools/resistor/index.html">
                   <span class="item__no">01</span>
-                  <span class="item__title">电阻色环对照</span>
+                  <span class="item__title" data-content="hub.tools.items.resistor">电阻色环对照</span>
                   <span class="item__arrow" aria-hidden="true">→</span>
                 </a>
               </li>
               <li>
                 <a class="item item--link" href="../tools/capacitor/index.html">
                   <span class="item__no">02</span>
-                  <span class="item__title">电容容值计算</span>
+                  <span class="item__title" data-content="hub.tools.items.capacitor">电容容值计算</span>
                   <span class="item__arrow" aria-hidden="true">→</span>
                 </a>
               </li>
               <li>
                 <a class="item item--link" href="../tools/pinout/index.html">
                   <span class="item__no">03</span>
-                  <span class="item__title">芯片引脚定义速查</span>
+                  <span class="item__title" data-content="hub.tools.items.pinout">芯片引脚定义速查</span>
                   <span class="item__arrow" aria-hidden="true">→</span>
                 </a>
               </li>
               <li>
                 <a class="item item--link" href="../tools/nominal/index.html">
                   <span class="item__no">04</span>
-                  <span class="item__title">标称值查询与使用</span>
+                  <span class="item__title" data-content="hub.tools.items.nominal">标称值查询与使用</span>
                   <span class="item__arrow" aria-hidden="true">→</span>
                 </a>
               </li>
               <li>
                 <a class="item item--link" href="../tools/random/index.html">
                   <span class="item__no">05</span>
-                  <span class="item__title">随机数生成器</span>
+                  <span class="item__title" data-content="hub.tools.items.random">随机数生成器</span>
                   <span class="item__arrow" aria-hidden="true">→</span>
                 </a>
               </li>
@@ -117,15 +117,19 @@
           </summary>
           <div class="fold__body">
             <ul class="item-list">
-              <li class="item">
-                <span class="item__no">01</span>
-                <span class="item__title">天瞳智擎（2026大创）</span>
-                <span class="item__state">待搬入</span>
+              <li>
+                <a class="item item--link" href="../projects/ttzq/index.html">
+                  <span class="item__no">01</span>
+                  <span class="item__title">天瞳智擎（2026大创）</span>
+                  <span class="item__arrow" aria-hidden="true">→</span>
+                </a>
               </li>
-              <li class="item">
-                <span class="item__no">02</span>
-                <span class="item__title">创新乐器引擎（2026FPGA高云2）</span>
-                <span class="item__state">待搬入</span>
+              <li>
+                <a class="item item--link" href="../projects/fpga/index.html">
+                  <span class="item__no">02</span>
+                  <span class="item__title">创新乐器引擎（2026FPGA高云2）</span>
+                  <span class="item__arrow" aria-hidden="true">→</span>
+                </a>
               </li>
             </ul>
           </div>
@@ -135,12 +139,12 @@
           <summary class="fold__summary">
             <span class="fold__no" aria-hidden="true">03</span>
             <span class="fold__main">
-              <span class="fold__eyebrow">NAVIGATION</span>
-              <span class="fold__title">导航</span>
-              <span class="fold__desc">常用网址导航与搜索。</span>
+              <span class="fold__eyebrow" data-content="hub.navigation.eyebrow">NAVIGATION</span>
+              <span class="fold__title" data-content="hub.navigation.title">导航</span>
+              <span class="fold__desc" data-content="hub.navigation.desc">常用网址导航与搜索。</span>
             </span>
             <span class="fold__side">
-              <span class="fold__count">1 项</span>
+              <span class="fold__count" data-content="hub.navigation.count">1 项</span>
               <span class="fold__toggle" aria-hidden="true">
                 <svg viewBox="0 0 20 20" width="16" height="16" fill="none" focusable="false">
                   <path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -153,7 +157,7 @@
               <li>
                 <a class="item item--link" href="../navigation/index.html">
                   <span class="item__no">01</span>
-                  <span class="item__title">导航页</span>
+                  <span class="item__title" data-content="hub.navigation.linkTitle">导航页</span>
                   <span class="item__arrow" aria-hidden="true">→</span>
                 </a>
               </li>
@@ -165,12 +169,12 @@
           <summary class="fold__summary">
             <span class="fold__no" aria-hidden="true">04</span>
             <span class="fold__main">
-              <span class="fold__eyebrow">OTHER</span>
-              <span class="fold__title">其他</span>
-              <span class="fold__desc">暂时保留，之后再补充。</span>
+              <span class="fold__eyebrow" data-content="hub.other.eyebrow">OTHER</span>
+              <span class="fold__title" data-content="hub.other.title">其他</span>
+              <span class="fold__desc" data-content="hub.other.desc">暂时保留，之后再补充。</span>
             </span>
             <span class="fold__side">
-              <span class="fold__count">预留</span>
+              <span class="fold__count" data-content="hub.other.count">预留</span>
               <span class="fold__toggle" aria-hidden="true">
                 <svg viewBox="0 0 20 20" width="16" height="16" fill="none" focusable="false">
                   <path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -179,11 +183,13 @@
             </span>
           </summary>
           <div class="fold__body">
-            <p class="fold__placeholder">此栏目暂时留空，之后再补充。</p>
+            <p class="fold__placeholder" data-content="hub.other.placeholder">此栏目暂时留空，之后再补充。</p>
           </div>
         </details>
       </section>
     </div>
   </main>
+
+  <script src="../assets/js/content.js" defer></script>
 </body>
 </html>

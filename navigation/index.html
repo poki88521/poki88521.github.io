@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-content-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b1b16">
   <meta name="description" content="POKI88521个人站的常用网站导航与搜索，数据来自仓库内的 CSV 表格。">
-  <title>导航页 · POKI88521个人站</title>
+  <title data-content="navigation.pageTitle">导航页 · POKI88521个人站</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/subpage.css">
@@ -26,24 +26,24 @@
     <header class="topbar">
       <a class="brand" href="../index.html" aria-label="返回 POKI88521个人站入口">
         <span class="eyebrow__led" aria-hidden="true"></span>
-        <span class="brand__name">POKI88521</span>
+        <span class="brand__name" data-content="common.brand">POKI88521</span>
       </a>
-      <a class="back-link" href="../hub/index.html">← 返回目录</a>
+      <a class="back-link" href="../hub/index.html" data-content="common.backToDirectory">← 返回目录</a>
     </header>
 
     <header class="subpage__head">
-      <p class="kicker">03 / NAVIGATION</p>
-      <h1 class="subpage__title text-gradient">导航页</h1>
-      <p class="subpage__lead">常用网站入口；按网站名、简介或分类搜索。</p>
+      <p class="kicker" data-content="navigation.kicker">03 / NAVIGATION</p>
+      <h1 class="subpage__title text-gradient" data-content="navigation.title">导航页</h1>
+      <p class="subpage__lead" data-content="navigation.lead">常用网站入口；按网站名、简介或分类搜索。</p>
     </header>
 
     <div class="subpage__content">
       <section class="panel nav-search" aria-label="搜索网站">
         <div class="panel__body">
           <div class="field">
-            <label class="field__label" for="nav-search">搜索网站</label>
+            <label class="field__label" for="nav-search" data-content="navigation.searchLabel">搜索网站</label>
             <div class="field__controls">
-              <input class="input" id="nav-search" type="search" placeholder="输入网站名、简介或分类" autocomplete="off">
+              <input class="input" id="nav-search" type="search" placeholder="输入网站名、简介或分类" data-content-placeholder="navigation.searchPlaceholder" autocomplete="off">
             </div>
           </div>
           <p class="nav-count" id="nav-count" role="status" aria-live="polite">正在读取网站表…</p>
@@ -59,6 +59,7 @@
     </div>
   </main>
 
+  <script src="../assets/js/content.js" defer></script>
   <script src="../assets/js/csv-table.js" defer></script>
   <script src="../assets/js/sites.js" defer></script>
 </body>
