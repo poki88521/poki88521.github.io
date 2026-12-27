@@ -573,7 +573,7 @@
   outline-offset: 2px;
 }
 
-.resistor-reverse {
+.resistor-lower {
   margin-top: clamp(1rem, 1.8vw, 1.25rem);
 }
 

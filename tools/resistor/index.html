@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b1b16">
   <meta name="description" content="4 环、5 环插件电阻的色环与阻值互查工具。">
-  <title data-content="resistor.pageTitle">电阻色环对照 · POKI88521个人站</title>
+  <title data-content="resistor.pageTitle">电阻色环/贴片对照 · POKI88521个人站</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/css/base.css">
   <link rel="stylesheet" href="../../assets/css/subpage.css">
@@ -33,8 +33,8 @@
 
     <header class="subpage__head">
       <p class="kicker" data-content="resistor.kicker">03 / TOOL</p>
-      <h1 class="subpage__title text-gradient" data-content="resistor.title">电阻色环对照</h1>
-      <p class="subpage__lead" data-content="resistor.lead">4 环 / 5 环插件电阻的色环与阻值互查。</p>
+      <h1 class="subpage__title text-gradient" data-content="resistor.title">电阻色环/贴片对照</h1>
+      <p class="subpage__lead" data-content="resistor.lead">4 环 / 5 环色环、阻值反查与贴片代码换算。</p>
     </header>
 
     <div class="subpage__content">
@@ -99,6 +99,7 @@
         </section>
       </div>
 
+      <div class="tool-grid resistor-lower">
       <section class="panel resistor-reverse" aria-labelledby="reverse-title">
         <div class="panel__head">
           <div>
@@ -147,6 +148,34 @@
           </div>
         </div>
       </section>
+
+      <section class="panel resistor-smd" aria-labelledby="smd-title">
+        <div class="panel__head">
+          <div>
+            <p class="panel__eyebrow" data-content="resistor.smd.eyebrow">SMD CODE</p>
+            <h2 class="panel__title" id="smd-title" data-content="resistor.smd.title">贴片电阻代码</h2>
+          </div>
+        </div>
+        <div class="panel__body">
+          <p class="tool-note" data-content="resistor.smd.note">支持 3/4 位数字码、R/K/M 小数点记法和 EIA-96 代码。</p>
+          <form class="tool-form" id="smd-form" novalidate>
+            <div class="field">
+              <label class="field__label" for="smd-code" data-content="resistor.smd.label">贴片代码</label>
+              <div class="field__controls">
+                <input class="input input--code" id="smd-code" name="smd" type="text" maxlength="8" placeholder="例如 103、1003、4R7、01C" data-content-placeholder="resistor.smd.placeholder" autocomplete="off" spellcheck="false">
+                <button class="btn btn--gold" type="submit" data-content="resistor.smd.button">换算</button>
+              </div>
+            </div>
+          </form>
+          <p class="tool-error" id="smd-error" role="alert" hidden></p>
+          <div class="tool-result" id="smd-result" aria-live="polite" hidden>
+            <p class="tool-result__label" data-content="resistor.smd.resultLabel">阻值</p>
+            <p class="tool-result__value" id="smd-value"></p>
+            <p class="tool-result__secondary" id="smd-note"></p>
+          </div>
+        </div>
+      </section>
+      </div>
     </div>
   </main>
 

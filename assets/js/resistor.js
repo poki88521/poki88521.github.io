@@ -66,6 +66,13 @@
   const reverseResultBands = document.getElementById("reverse-result-bands");
   const reverseResultNote = document.getElementById("reverse-result-note");
 
+  const smdForm = document.getElementById("smd-form");
+  const smdInput = document.getElementById("smd-code");
+  const smdError = document.getElementById("smd-error");
+  const smdResult = document.getElementById("smd-result");
+  const smdValue = document.getElementById("smd-value");
+  const smdNote = document.getElementById("smd-note");
+
   let mode = 4;
   let selected = [null, null, null, null];
 
@@ -259,6 +266,20 @@
   const E96_3 = seriesDigits(96, 3);
   const E192_3 = seriesDigits(192, 3);
   const NOMINAL_5 = new Set([...E24_3, ...E48_3, ...E96_3, ...E192_3]);
+  const EIA96_VALUES = [...E96_3].sort((a, b) => a - b);
+  const EIA96_MULTIPLIERS = {
+    A: 0,
+    B: 1,
+    C: 2,
+    D: 3,
+    E: 4,
+    F: 5,
+    G: 6,
+    H: 7,
+    X: -1,
+    Y: -2,
+    Z: -3,
+  };
 
   function normalizeDigits(ohms, significantDigits) {
     if (!Number.isFinite(ohms) || ohms <= 0) return null;
@@ -358,6 +379,103 @@
     control.addEventListener("input", hideReverseOutput);
     control.addEventListener("change", hideReverseOutput);
   });
+
+  function hideSmdOutput() {
+    smdError.hidden = true;
+    smdResult.hidden = true;
+  }
+
+  function showSmdError(message) {
+    smdResult.hidden = true;
+    smdError.textContent = message;
+    smdError.hidden = false;
+  }
+
+  function decodeSmdCode(rawCode) {
+    const code = rawCode.trim().toUpperCase();
+    if (!code) return null;
+
+    if (/^0+$/.test(code) && code.length <= 4) {
+      return { ohms: 0, note: "0Ω 跳线" };
+    }
+
+    let match = /^(\d{2})([A-HXYZ])$/.exec(code);
+    if (match) {
+      const index = Number(match[1]);
+      if (index < 1 || index > 96) return null;
+
+      const base = EIA96_VALUES[index - 1];
+      const exponent = EIA96_MULTIPLIERS[match[2]];
+      if (!Number.isFinite(base) || !Number.isFinite(exponent)) return null;
+
+      return {
+        ohms: base * 10 ** exponent,
+        note: `EIA-96：${match[1]} → ${base}，${match[2]} → ×10${superscript(exponent)}`,
+      };
+    }
+
+    match = /^(\d*)([RKM])(\d*)$/.exec(code);
+    if (match) {
+      const integer = match[1];
+      const fraction = match[3];
+      if (!integer && !fraction) return null;
+
+      const marker = match[2];
+      const multiplier = marker === "R" ? 1 : marker === "K" ? 1e3 : 1e6;
+      const value = Number(`${integer || "0"}.${fraction || "0"}`);
+      const ohms = value * multiplier;
+      if (!Number.isFinite(ohms)) return null;
+
+      return { ohms, note: `${marker} 小数点记法` };
+    }
+
+    if (/^\d{3}$/.test(code)) {
+      const significant = Number(code.slice(0, 2));
+      const exponent = Number(code[2]);
+      return {
+        ohms: significant * 10 ** exponent,
+        note: `3 位数字码：${significant} × 10${superscript(exponent)} Ω`,
+      };
+    }
+
+    if (/^\d{4}$/.test(code)) {
+      const significant = Number(code.slice(0, 3));
+      const exponent = Number(code[3]);
+      return {
+        ohms: significant * 10 ** exponent,
+        note: `4 位数字码：${significant} × 10${superscript(exponent)} Ω`,
+      };
+    }
+
+    return null;
+  }
+
+  function convertSmdCode() {
+    hideSmdOutput();
+
+    const code = smdInput.value.trim();
+    if (!code) {
+      showSmdError("请输入贴片电阻代码。");
+      return;
+    }
+
+    const decoded = decodeSmdCode(code);
+    if (!decoded) {
+      showSmdError("无法识别的贴片代码。支持 3/4 位数字码、R/K/M 小数点记法和 EIA-96（如 01C）。");
+      return;
+    }
+
+    smdValue.textContent = formatOhms(decoded.ohms);
+    smdNote.textContent = decoded.note;
+    smdResult.hidden = false;
+  }
+
+  smdForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    convertSmdCode();
+  });
+
+  smdInput.addEventListener("input", hideSmdOutput);
 
   renderColorTable();
   renderBands();

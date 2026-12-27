@@ -1,4 +1,5 @@
 {
+  "_说明": "目录里的项目栏和 projects/*/index.html 入口页文案可在此编辑；复制进仓库的项目内部网页保持静态。",
   "common": {
     "brand": "POKI88521",
     "backToHome": "← 返回入口",
@@ -22,12 +23,18 @@
       "desc": "电子设计开发工具与资料速查。",
       "count": "5 项",
       "items": {
-        "resistor": "电阻色环对照",
+        "resistor": "电阻色环/贴片对照",
         "capacitor": "电容容值计算",
         "pinout": "芯片引脚定义速查",
         "nominal": "标称值查询与使用",
         "random": "随机数生成器"
       }
+    },
+    "projects": {
+      "eyebrow": "PROJECTS",
+      "title": "项目",
+      "desc": "项目相关网页索引",
+      "count": "2 项"
     },
     "navigation": {
       "eyebrow": "NAVIGATION",
@@ -53,10 +60,10 @@
     "searchPlaceholder": "输入网站名、简介或分类"
   },
   "resistor": {
-    "pageTitle": "电阻色环对照 · POKI88521个人站",
+    "pageTitle": "电阻色环/贴片对照 · POKI88521个人站",
     "kicker": "03 / TOOL",
-    "title": "电阻色环对照",
-    "lead": "4 环 / 5 环插件电阻的色环与阻值互查。",
+    "title": "电阻色环/贴片对照",
+    "lead": "4 环 / 5 环色环、阻值反查与贴片代码换算。",
     "forward": {
       "eyebrow": "RESISTOR",
       "title": "色环 → 阻值",
@@ -81,6 +88,15 @@
       "ringsLabel": "环数",
       "note": "只接受标称值：4 环按 E24，5 环按 E24 / E48 / E96 / E192。4 环默认误差金（±5%），5 环默认误差棕（±1%）。",
       "convert": "转换"
+    },
+    "smd": {
+      "eyebrow": "SMD CODE",
+      "title": "贴片电阻代码",
+      "note": "支持 3/4 位数字码、R/K/M 小数点记法和 EIA-96 代码。",
+      "label": "贴片代码",
+      "placeholder": "例如 103、1003、4R7、01C",
+      "button": "换算",
+      "resultLabel": "阻值"
     }
   },
   "capacitor": {
@@ -142,7 +158,7 @@
     "table": {
       "eyebrow": "E24 TABLE",
       "title": "5% 标称值表",
-      "note": "表中为基数；实际标称值 = 基数 ×10ⁿ（n 为整数）。例如 4.7 ×10³ = 4.7 kΩ。"
+      "note": "表中为基数；实际标称值为基数的10^n倍"
     }
   },
   "random": {
@@ -162,6 +178,56 @@
     "result": {
       "eyebrow": "RESULT",
       "title": "结果"
+    }
+  },
+  "projects": {
+    "ttzq": {
+      "pageTitle": "天瞳智擎（2026大创） · POKI88521个人站",
+      "kicker": "03 / PROJECT",
+      "title": "天瞳智擎（2026大创）",
+      "lead": "项目页面入口。",
+      "pages": {
+        "points3d": {
+          "eyebrow": "PAGE 01",
+          "title": "（已弃用）3D点云生成器",
+          "desc": "（已弃用：项目已结题）拖入 XLSX / XLS 数据文件，生成可旋转查看的 3D 点云。",
+          "action": "打开页面 →"
+        },
+        "backendTest": {
+          "eyebrow": "PAGE 02",
+          "title": "（已弃用）前后端连接测试",
+          "desc": "（已弃用：后端已于2026/12/27销毁）发送测试文本到后端，检查 API 连通性与返回内容。",
+          "action": "打开页面 →"
+        }
+      },
+      "note": "3D 点云生成器需要加载 CDN 脚本；前后端连接测试需要后端接口可访问。"
+    },
+    "fpga": {
+      "pageTitle": "创新乐器引擎（2026FPGA高云2） · POKI88521个人站",
+      "kicker": "03 / PROJECT",
+      "title": "创新乐器引擎（2026FPGA高云2）",
+      "lead": "项目页面入口。",
+      "pages": {
+        "synth": {
+          "eyebrow": "PAGE 01",
+          "title": "FPGA 合成器 · MIDI 发送器",
+          "desc": "通过 Web Serial 连接设备，发送和调试 MIDI 消息。",
+          "action": "打开页面 →"
+        },
+        "mixer": {
+          "eyebrow": "PAGE 02",
+          "title": "混音台",
+          "desc": "调整各通道的音色、音量、声像与效果参数。",
+          "action": "打开页面 →"
+        },
+        "timbre": {
+          "eyebrow": "PAGE 03",
+          "title": "音色渲染器",
+          "desc": "编辑音色参数，试听和 A/B 对比，并导出 WAV。",
+          "action": "打开页面 →"
+        }
+      },
+      "note": "串口页面需要 Chromium 内核浏览器，并通过 HTTPS 或 localhost 访问；音色渲染器会读取同目录的 wave_table.hex。"
     }
   }
 }
