@@ -10,17 +10,18 @@
     "eyebrow": "电子设计 / 工具速查 / 项目记录",
     "title": "POKI88521",
     "subtitle": "个人站",
+    "credit": "鸣谢：四点一代大鲸鱼高速版",
     "enter": "进入"
   },
   "hub": {
     "pageTitle": "目录 · POKI88521个人站",
     "kicker": "02 / DIRECTORY",
     "title": "目录",
-    "hint": "点击栏目展开内容",
+    "hint": "点击栏目可展开更多内容",
     "tools": {
       "eyebrow": "TOOLS",
       "title": "工具",
-      "desc": "电子设计开发工具与资料速查。",
+      "desc": "电子设计开发工具与资料速查",
       "count": "5 项",
       "items": {
         "resistor": "电阻色环/贴片对照",
@@ -39,16 +40,16 @@
     "navigation": {
       "eyebrow": "NAVIGATION",
       "title": "导航",
-      "desc": "常用网址导航与搜索。",
+      "desc": "常用网址导航",
       "count": "1 项",
       "linkTitle": "导航页"
     },
     "other": {
       "eyebrow": "OTHER",
       "title": "其他",
-      "desc": "暂时保留，之后再补充。",
+      "desc": "暂时保留",
       "count": "预留",
-      "placeholder": "此栏目暂时留空，之后再补充。"
+      "placeholder": "此栏目暂时留空"
     }
   },
   "navigation": {
@@ -63,7 +64,7 @@
     "pageTitle": "电阻色环/贴片对照 · POKI88521个人站",
     "kicker": "03 / TOOL",
     "title": "电阻色环/贴片对照",
-    "lead": "4 环 / 5 环色环、阻值反查与贴片代码换算。",
+    "lead": "4环、5环的色环与阻值互查 / 贴片代码换算阻值",
     "forward": {
       "eyebrow": "RESISTOR",
       "title": "色环 → 阻值",
@@ -79,7 +80,7 @@
       "columnDigit": "数字",
       "columnMultiplier": "倍率",
       "columnTolerance": "误差",
-      "note": "4 环误差环仅金 / 银；5 环可使用表中全部误差色。"
+      "note": "4环电阻只有金、银两种误差环；5环电阻可使用表中全部误差色"
     },
     "reverse": {
       "eyebrow": "REVERSE",
@@ -103,7 +104,7 @@
     "pageTitle": "电容容值计算 · POKI88521个人站",
     "kicker": "03 / TOOL",
     "title": "电容容值计算",
-    "lead": "三位电容代码换算与 RC 截止频率计算。",
+    "lead": "电容代码与容值换算 / 一阶RC截止频率计算 / 词头表",
     "code": {
       "eyebrow": "CAP CODE",
       "title": "三位代码换算",
@@ -130,14 +131,14 @@
       "columnSymbol": "符号",
       "columnChinese": "中文",
       "columnMultiplier": "倍数",
-      "note": "F、Ω 为基准（10⁰）；m/u/n/p 用于电容，k/M 用于电阻。"
+      "note": "F、Ω 为基准（10⁰）"
     }
   },
   "pinout": {
     "pageTitle": "芯片引脚定义速查 · POKI88521个人站",
     "kicker": "03 / TOOL",
     "title": "芯片引脚定义速查",
-    "lead": "搜索芯片引脚资料：芯片名、类型、基本信息和图片。",
+    "lead": "常用芯片根据编号、种类查询引脚定义",
     "searchLabel": "搜索芯片引脚",
     "searchPlaceholder": "输入芯片名、类型或关键词"
   },
@@ -165,7 +166,7 @@
     "pageTitle": "随机数生成器 · POKI88521个人站",
     "kicker": "03 / TOOL",
     "title": "随机数生成器",
-    "lead": "生成指定范围内的随机整数。",
+    "lead": "选择恐惧症？",
     "range": {
       "eyebrow": "RANDOM",
       "title": "生成范围",
@@ -227,7 +228,7 @@
           "action": "打开页面 →"
         }
       },
-      "note": "串口页面需要 Chromium 内核浏览器，并通过 HTTPS 或 localhost 访问；音色渲染器会读取同目录的 wave_table.hex。"
+      "note": "串口调试依赖Web Serial，请注意浏览器选择"
     }
   }
 }
